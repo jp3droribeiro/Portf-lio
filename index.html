@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio - João Pedro Ribeiro </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0a192f] text-gray-200 font-sans">
+  <!-- Navbar -->
+  <header class="fixed w-full bg-[#0a192f]/90 backdrop-blur-md shadow-md z-50">
+    <nav class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-bold text-cyan-400">João Pedro Ribeiro</h1>
+      <ul class="hidden md:flex gap-8 text-gray-300 font-medium">
+        <li><a href="#sobre" class="hover:text-cyan-400 transition">Sobre</a></li>
+        <li><a href="#projetos" class="hover:text-cyan-400 transition">Projetos</a></li>
+        <li><a href="#contato" class="hover:text-cyan-400 transition">Contato</a></li>
+      </ul>
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-cyan-400 focus:outline-none">
+        ☰
+      </button>
+    </nav>
+    <!-- Mobile Menu -->
+    <div id="menu" class="hidden md:hidden flex-col bg-[#0a192f] px-6 pb-4">
+      <a href="#sobre" class="py-2 hover:text-cyan-400">Sobre</a>
+      <a href="#projetos" class="py-2 hover:text-cyan-400">Projetos</a>
+      <a href="#contato" class="py-2 hover:text-cyan-400">Contato</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="flex flex-col items-center text-center py-20">
+  <!-- Foto de perfil -->
+  <img src="assets\privado\minha-foto.jpg\minha-foto.jpeg" alt="Foto de perfil" 
+       class="w-40 h-40 rounded-full border-4 border-cyan-400 shadow-lg mb-6 hover:scale-105 transition" />
+
+  <!-- Nome -->
+    <h2 class="font-[Open Sans] text-5xl md:text-7xl text-white tracking-wide mb-2">
+  João Pedro Ribeiro
+</h2>
+
+  <!-- Subtítulo -->
+  <p class="text-lg md:text-xl text-gray-400 mb-6">
+    Pesquisador e Desenvolvedor de Tecnologia para Pesquisa
+  </p>
+</section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="max-w-5xl mx-auto px-6 py-20">
+    <h3 class="text-5xl font-bold text-cyan-400 mb-6">Sobre Mim</h3>
+    <p class="text-gray-300 leading-relaxed">
+      Sou apaixonado por tecnologia, ciência e inovação. Tenho experiência em desenvolvimento de software, análise de dados e aplicações interativas. 
+      Busco sempre unir pesquisa acadêmica e prática tecnológica para criar soluções que gerem impacto real.
+<br>
+<br>
+      Graduando em Ciência da Computação pela Universidade Estadual do Piauí (UESPI).
+    </p>
+  </section>
+
+   <!-- GitHub -->
+  <section id="github" class="max-w-5xl mx-auto px-6 py-20">
+    <h3 class="text-3xl font-bold text-cyan-400 mb-6">Meu GitHub</h3>
+    <p class="text-gray-300 mb-6">
+      Confira meus repositórios, projetos open-source e contribuições na comunidade:
+    </p>
+    <div class="bg-white/5 backdrop-blur-md rounded-xl shadow-md p-6 text-center hover:scale-105 transition">
+      <h4 class="text-xl font-semibold text-white mb-4">jp3droribeiro</h4>
+      <a href="https://github.com/jp3droribeiro" target="_blank" 
+         class="bg-cyan-400 text-[#0a192f] px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-cyan-300 transition inline-block">
+        Acessar GitHub
+      </a>
+    </div>
+  </section>
+  <!-- Seção GitHub -->
+<section id="github" class="max-w-5xl mx-auto px-6 py-20">
+  <!-- Título com ícone alinhado -->
+  <h3 class="text-3xl font-bold text-cyan-400 mb-6 flex items-center gap-x-3">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.6-3.9-1.6-.5-1.1-1.2-1.4-1.2-1.4-1-.7.1-.7.1-.7 1.1.1 1.6 1.1 1.6 1.1 1 .1.8 2.1 3.4 1.5.1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C18.3 5.9 19.3 6.2 19.3 6.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.4 6 .4.3.8 1 .8 2v2.9c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/>
+    </svg>
+    Meus Projetos no GitHub
+  </h3>
+
+  <p class="text-gray-300 mb-6">
+    Alguns dos repositórios mais recentes:
+  </p>
+
+  <!-- Container onde os projetos serão inseridos -->
+  <div id="repos-container" class="grid md:grid-cols-2 gap-6"></div>
+</section>
+
+<script>
+  const username = "jp3droribeiro"; // <-- coloque aqui seu usuário do GitHub
+  const reposContainer = document.getElementById("repos-container");
+
+  // Buscar repositórios do GitHub
+  fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=6`)
+    .then(response => response.json())
+    .then(repos => {
+      repos.forEach(repo => {
+        // Criar card do projeto
+        const repoCard = document.createElement("div");
+        repoCard.className = "bg-gray-800/60 backdrop-blur-md rounded-xl shadow-md p-6 hover:scale-105 transition"
+
+
+        repoCard.innerHTML = `
+          <h4 class="text-xl font-semibold text-white mb-3">${repo.name}</h4>
+          <p class="text-gray-400 mb-4">${repo.description ? repo.description : "Sem descrição disponível."}</p>
+          <a href="${repo.html_url}" target="_blank" 
+             class="text-cyan-400 font-medium hover:underline">Ver no GitHub →</a>
+        `;
+
+        reposContainer.appendChild(repoCard);
+      });
+    })
+    .catch(error => {
+      reposContainer.innerHTML = `<p class="text-red-400">Erro ao carregar projetos do GitHub.</p>`;
+      console.error("Erro ao buscar repositórios:", error);
+    });
+</script>
+    <section id="contato" class="max-w-5xl mx-auto px-6 py-20">
+  <!-- Título com ícone de contato -->
+  <h3 class="text-3xl font-bold text-cyan-400 mb-6 flex items-center gap-x-3">
+    📬 Contato
+  </h3>
+
+  <p class="text-gray-300 mb-6">
+    Entre em contato comigo pelas redes abaixo:
+  </p>
+
+  <!-- Container de contatos -->
+  <div class="grid md:grid-cols-2 gap-6">
+    <!-- WhatsApp -->
+   <!-- WhatsApp -->
+<a href="https://wa.me/seu-numero" target="_blank" class="bg-[#0a192f]/60 backdrop-blur-md rounded-xl shadow-md p-6 flex items-center gap-x-3 hover:scale-105 transition">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12.004 2.003C6.477 2.003 2 6.48 2 12.007c0 2.12.558 4.096 1.524 5.788L2 22l4.292-1.46a9.957 9.957 0 0 0 5.712 1.718h.002c5.527 0 10.004-4.477 10.004-10.004 0-5.527-4.477-10.004-10.004-10.004zm5.462 14.36c-.253.712-1.468 1.356-2.037 1.44-.532.076-1.169.107-2.133-.507-.964-.615-2.39-1.906-3.105-2.819-.715-.912-1.19-1.6-1.324-2.192-.133-.592-.037-1.07.368-1.378.404-.307.793-.356 1.212-.101.418.254 1.246 1.05 1.427 1.175.18.127.29.173.463-.082.173-.254.747-.92.918-1.154.173-.234.346-.26.578-.11.232.15.974.72 1.16.855.186.135.311.198.226.397-.086.2-.32.71-.41.947-.09.236-.182.257-.333.44-.15.183-.31.412-.14.68.168.268.75 1.23 1.614 2.002.884.783 1.45 1.06 1.666 1.18.216.122.343.107.466.065.123-.043.376-.154.54-.294.164-.14.37-.136.598-.082.228.054.75.313.875.375.124.062.206.104.237.16.03.057.03.35-.125.762z"/>
+  </svg>
+  <span class="text-white font-semibold text-lg">WhatsApp</span>
+</a>
+
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/jpedro_ribeiroc3po/" target="_blank" class="bg-[#0a192f]/60 backdrop-blur-md rounded-xl shadow-md p-6 flex items-center gap-x-3 hover:scale-105 transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-pink-500" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.055 1.975.246 2.437.414a4.92 4.92 0 0 1 1.77 1.022 4.92 4.92 0 0 1 1.022 1.77c.168.462.359 1.267.414 2.437.058 1.267.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.055 1.17-.246 1.975-.414 2.437a4.902 4.902 0 0 1-1.022 1.77 4.902 4.902 0 0 1-1.77 1.022c-.462.168-1.267.359-2.437.414-1.267.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.055-1.975-.246-2.437-.414a4.92 4.92 0 0 1-1.77-1.022 4.92 4.92 0 0 1-1.022-1.77c-.168-.462-.359-1.267-.414-2.437-.058-1.267-.07-1.65-.07-4.85s.012-3.584.07-4.85c.055-1.17.246-1.975.414-2.437a4.902 4.902 0 0 1 1.022-1.77 4.902 4.902 0 0 1 1.77-1.022c.462-.168 1.267-.359 2.437-.414C8.416 2.212 8.8 2.2 12 2.2zm0-2.2C8.735 0 8.332.012 7.052.07 5.765.127 4.88.312 4.13.544a7.124 7.124 0 0 0-2.574 1.044A7.124 7.124 0 0 0 .544 4.13C.312 4.88.127 5.765.07 7.052.012 8.332 0 8.735 0 12s.012 3.668.07 4.948c.057 1.287.242 2.172.474 2.922a7.124 7.124 0 0 0 1.044 2.574 7.124 7.124 0 0 0 2.574 1.044c.75.232 1.635.417 2.922.474C8.332 23.988 8.735 24 12 24s3.668-.012 4.948-.07c1.287-.057 2.172-.242 2.922-.474a7.124 7.124 0 0 0 2.574-1.044 7.124 7.124 0 0 0 1.044-2.574c.232-.75.417-1.635.474-2.922.058-1.28.07-1.683.07-4.948s-.012-3.668-.07-4.948c-.057-1.287-.242-2.172-.474-2.922a7.124 7.124 0 0 0-1.044-2.574 7.124 7.124 0 0 0-2.574-1.044c-.75-.232-1.635-.417-2.922-.474C15.668.012 15.265 0 12 0z"/>
+        <path d="M12 5.838A6.162 6.162 0 1 0 18.162 12 6.168 6.168 0 0 0 12 5.838zm0 10.162A3.999 3.999 0 1 1 16 12a3.999 3.999 0 0 1-4 4zM18.406 4.594a1.44 1.44 0 1 0 1.44 1.44 1.441 1.441 0 0 0-1.44-1.44z"/>
+      </svg>
+      <span class="text-white font-semibold text-lg">Instagram</span>
+    </a>
+  </div>
+  
+ <!-- E-mail -->
+  <p class="text-gray-300 mb-6">Vamos conversar sobre projetos, colaborações ou oportunidades.</p>
+    <a href="mailto:jdutraaraujoribeiro@gmail.com" class="bg-cyan-400 text-[#0a192f] px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-cyan-300 transition">
+      Enviar Email
+    </a>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-[#0a192f] text-center py-6 border-t border-gray-700">
+    <p class="text-gray-500 text-sm">&copy; 2025 João Pedro Ribeiro - Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Script do Menu Mobile -->
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+    menuBtn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>
